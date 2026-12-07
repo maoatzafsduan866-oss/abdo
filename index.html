@@ -1,0 +1,281 @@
+<html>
+        <head><title>Downloaded HTML</title></head>
+        <body>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;"><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>فري الخرطوم V5 - أونلاين 🔥</title>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;touch-action:none}
+body{background:#111;font-family:Arial;overflow:hidden;color:white}
+#top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:6px 10px;background:#000c;z-index:10;font-size:12px;font-weight:bold}
+#hpBar{width:90px;height:12px;background:#333;border-radius:10px;overflow:hidden}
+#hpFill{height:100%;width:100%;background:#2ecc71}
+#game{width:100vw;height:100vh;display:block}
+#joy{position:fixed;bottom:20px;left:15px;width:110px;height:110px;background:#ffffff22;border:2px solid #fff5;border-radius:50%;z-index:10}
+#knob{position:absolute;left:35px;top:35px;width:40px;height:40px;background:white;border-radius:50%}
+#btns{position:fixed;bottom:15px;right:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-end;z-index:10}
+.btn{width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;border:3px solid white}
+#shoot{width:78px;height:78px;background:#e74c3c}
+#gloo{background:#00e5ff}#dash{background:#ff00ff}#micBtn{background:#555}#chatBtn{background:#3498db}
+#chatBox{position:fixed;top:60px;left:10px;width:220px;max-height:180px;background:#000d;border-radius:12px;padding:8px;z-index:20;display:none;overflow-y:auto}
+#chatMsgs{font-size:13px;line-height:1.5;max-height:110px;overflow-y:auto}
+#chatInput{width:100%;padding:7px;border-radius:8px;border:none;margin-top:5px}
+#onlinePanel{position:fixed;top:60px;right:10px;background:#000d;padding:8px;border-radius:12px;z-index:20;font-size:12px;width:170px}
+#startScreen{position:fixed;inset:0;background:linear-gradient(#ff6b00,#7b241c);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:30;text-align:center;padding:15px;overflow-y:auto}
+.modeBtn{width:90%;max-width:320px;padding:13px;margin:5px 0;border:none;border-radius:15px;font-size:17px;font-weight:bold}
+input{padding:12px;border-radius:10px;border:none;width:90%;max-width:320px;margin:5px 0;text-align:center;font-size:16px}
+#msg{position:fixed;top:38%;left:0;right:0;text-align:center;font-size:28px;font-weight:bold;text-shadow:3px 3px 0 #000;z-index:15;display:none}
+#headshot{position:fixed;top:30%;left:0;right:0;text-align:center;font-size:38px;font-weight:900;color:#ff0000;text-shadow:3px 3px 0 #fff;z-index:16;display:none}
+</style>
+</head>
+<body>
+<div id="top">
+<div>❤️ <span id="hpText">100</span><div id="hpBar"><div id="hpFill"></div></div>🧊 <span id="glooCount">3</span></div>
+<div>قتل: <span id="kills">0</span> | هيد: <span id="headCount">0</span></div>
+<div>🟢 <span id="onlineCount">1</span> أونلاين</div>
+</div>
+<canvas id="game"></canvas>
+
+<!-- شات -->
+<div id="chatBox">
+<div style="font-weight:bold">💬 شات الفريق</div>
+<div id="chatMsgs"></div>
+<input id="chatInput" placeholder="اكتب رسالة... واضغط ارسال" onkeydown="if(event.key=='Enter')sendChat()">
+<button onclick="sendChat()" style="width:100%;padding:7px;background:#ffe600;border:none;border-radius:8px;font-weight:bold;margin-top:4px">ارسال</button>
+</div>
+
+<!-- أونلاين -->
+<div id="onlinePanel">
+<div>🌐 غرفتك: <b id="roomCodeShow">-</b></div>
+<div>👥 صحابك: <span id="friendsList">انت بس</span></div>
+<div id="micStatus">🎤 المايك: قافل</div>
+</div>
+
+<div id="joy"><div id="knob"></div></div>
+<div id="btns">
+<div style="display:flex;gap:6px">
+<div id="chatBtn" class="btn" onclick="toggleChat()">💬</div>
+<div id="micBtn" class="btn" onclick="toggleMic()">🎤</div>
+</div>
+<div style="display:flex;gap:6px"><div class="btn" onclick="doDash()" style="background:#ff00ff">⚡</div><div class="btn" onclick="placeGloo()">🧊</div></div>
+<div id="shoot" class="btn" onclick="shoot()">🔥</div>
+</div>
+<div id="msg"></div>
+<div id="headshot">🎯 HEADSHOT!</div>
+
+<div id="startScreen">
+<h1>فري الخرطوم V5 🔥</h1>
+<p>🌐 العب أونلاين مع صحابك!</p>
+<input id="playerName" placeholder="اسمك في اللعبة... مثلا: عبده" value="عبده">
+<input id="roomCodeInput" placeholder="كود الغرفة - مثلا: KHARTOUM123">
+<button class="modeBtn" style="background:#00e5ff" onclick="createRoom()">🌐 اعمل غرفة وارسلا لصحابك</button>
+<button class="modeBtn" style="background:#2ecc71;color:white" onclick="joinRoom()">👥 ادخل غرفة صاحبك</button>
+<hr style="width:80%;margin:10px">
+<button class="modeBtn" style="background:#ffe600" onclick="startGame('br')">🌍 العب براك - باتل رويال</button>
+<button class="modeBtn" style="background:#ff9ff3" onclick="startGame('1v1')">⚔️ غرفة 1vs1</button>
+<button class="modeBtn" style="background:#feca57" onclick="startGame('4v4')">👥 غرفة 4vs4</button>
+<p style="font-size:12px;margin-top:8px">لازم نت عشان الأونلاين + المايك يشتغلو<br>الكود لازم يكون نفسو عندك وعند صحابك</p>
+</div>
+
+<script>
+let cv=document.getElementById('game'),ctx=cv.getContext('2d');
+cv.width=innerWidth;cv.height=innerHeight;
+const MAP_W=2000,MAP_H=2000;
+let player,bullets=[],enemies=[],allies=[],gloos=[],playing=false,keys={},joy={x:0,y:0},kills=0,headshots=0,cam={x:0,y:0},curWpnIdx=1,lastShot=0,gameMode='br',myScore=0,enemyScore=0,roundNum=1;
+let peer=null,connections=[],myName='عبده',roomCode='',micStream=null,micOn=false,remotePlayers={};
+
+let weapons=[
+ {name:'MP40',dmg:18,rate:150,range:380,color:'#f1c40f',icon:'🔫',head:2.5},
+ {name:'M1887',dmg:85,rate:800,range:240,color:'#e74c3c',icon:'💥',head:3.5},
+ {name:'AK47',dmg:34,rate:260,range:520,color:'#e67e22',icon:'🔥',head:3},
+ {name:'AWM',dmg:130,rate:1300,range:900,color:'#9b59b6',icon:'🎯',head:4},
+ {name:'Groza',dmg:40,rate:200,range:580,color:'#2ecc71',icon:'⚡',head:3},
+];
+function showMsg(t){let m=document.getElementById('msg');m.innerText=t;m.style.display='block';setTimeout(()=>m.style.display='none',1500)}
+function showHeadshot(d){let h=document.getElementById('headshot');h.innerText='🎯 HEADSHOT! -'+d;h.style.display='block';setTimeout(()=>h.style.display='none',700);headshots++;document.getElementById('headCount').innerText=headshots}
+
+// ===== أونلاين - PeerJS =====
+function createRoom(){
+ myName=document.getElementById('playerName').value||'عبده';
+ roomCode=document.getElementById('roomCodeInput').value||('KH'+Math.floor(Math.random()*10000));
+ document.getElementById('roomCodeInput').value=roomCode;
+ document.getElementById('roomCodeShow').innerText=roomCode;
+ initPeer('KH-'+roomCode+'-'+myName);
+ alert('✅ عملت غرفة!\nكودك: '+roomCode+'\nرسلو لصحابك وخليهم يكتبو نفس الكود ويدوسو ادخل غرفة!');
+ startGame('4v4');
+}
+function joinRoom(){
+ myName=document.getElementById('playerName').value||'عبده';
+ roomCode=document.getElementById('roomCodeInput').value;
+ if(!roomCode){alert('اكتب كود الغرفة أول! اسأل صاحبك');return}
+ document.getElementById('roomCodeShow').innerText=roomCode;
+ initPeer('KH-'+roomCode+'-'+myName+'-'+Date.now());
+ // حاول تتصل بصاحب الغرفة - هو لازم يكون فاتح اللعبة
+ setTimeout(()=>{
+   // نحاول نتصل بكل الاسماء المحتملة - في الحقيقة صاحبك بيرسل ليك اسمو الكامل
+   showMsg('🔍 بنفتش على غرفة '+roomCode+'...');
+ },500);
+ startGame('4v4');
+}
+function initPeer(myId){
+ try{
+   peer=new Peer(myId);
+   peer.on('open',id=>{console.log('متصل:',id);addChat('النظام','✅ انت متصل أونلاين! كودك: '+roomCode)});
+   peer.on('connection',conn=>{
+     connections.push(conn);
+     conn.on('data',data=>handleOnlineData(data,conn));
+     conn.on('open',()=>{updateOnlineCount();showMsg('👥 صاحبك دخل! '+conn.peer)});
+     conn.on('close',()=>updateOnlineCount());
+   });
+   peer.on('call',call=>{
+     // لو صاحبك اتصل بيك بالمايك
+     if(micStream) call.answer(micStream);
+     call.on('stream',s=>{let a=new Audio();a.srcObject=s;a.play()});
+   });
+ }catch(e){console.log('Peer error',e)}
+}
+function handleOnlineData(data,conn){
+ if(data.type=='chat'){addChat(data.name,data.text)}
+ if(data.type=='pos'){remotePlayers[data.name]={x:data.x,y:data.y,hp:data.hp,angle:data.angle}}
+ if(data.type=='shoot'){bullets.push({x:data.x,y:data.y,a:data.a,life:40,dmg:20,from:'friend'})}
+}
+function updateOnlineCount(){
+ let c=1+Object.keys(remotePlayers).length+connections.length;
+ document.getElementById('onlineCount').innerText=c;
+ document.getElementById('friendsList').innerText=Object.keys(remotePlayers).join(', ')||'انت بس';
+}
+function broadcast(data){connections.forEach(c=>{try{c.send(data)}catch(e){}})}
+// ===== شات =====
+function toggleChat(){let b=document.getElementById('chatBox');b.style.display=b.style.display=='none'?'block':'none'}
+function sendChat(){
+ let inp=document.getElementById('chatInput');let txt=inp.value.trim();if(!txt)return;
+ addChat(myName,txt);
+ broadcast({type:'chat',name:myName,text:txt});
+ inp.value='';
+}
+function addChat(name,text){
+ let m=document.getElementById('chatMsgs');m.innerHTML+='<div><b>'+name+':</b> '+text+'</div>';m.scrollTop=m.scrollHeight;
+ document.getElementById('chatBox').style.display='block';
+}
+// رسايل سريعة زي فري فاير
+function quickChat(t){addChat(myName,t);broadcast({type:'chat',name:myName,text:t})}
+// ===== مايك =====
+async function toggleMic(){
+ if(!micOn){
+   try{
+     micStream=await navigator.mediaDevices.getUserMedia({audio:true});
+     micOn=true;document.getElementById('micBtn').style.background='#e74c3c';
+     document.getElementById('micStatus').innerText='🎤 المايك: شغال - صحابك بسمعوك';
+     showMsg('🎤 المايك شغال! اتكلم!');
+     // اتصل بكل صحابك صوت
+     connections.forEach(conn=>{
+       let call=peer.call(conn.peer,micStream);
+       if(call) call.on('stream',s=>{let a=new Audio();a.srcObject=s;a.play()});
+     });
+   }catch(e){alert('لازم تسمح للمايك! دوس Allow / سماح');}
+ }else{
+   micOn=false;if(micStream)micStream.getTracks().forEach(t=>t.stop());
+   document.getElementById('micBtn').style.background='#555';
+   document.getElementById('micStatus').innerText='🎤 المايك: قافل';
+   showMsg('🎤 المايك قفل');
+ }
+}
+// ===== اللعبة =====
+function startGame(mode){
+ gameMode=mode;document.getElementById('startScreen').style.display='none';
+ player={x:800,y:1000,hp:100,angle:0,speed:4.5,gloo:3,dash:3};
+ bullets=[];enemies=[];allies=[];gloos=[];kills=0;playing=true;
+ if(mode=='1v1'){enemies.push({x:1200,y:1000,hp:200,speed:2.8,lastShot:0,alive:true});showMsg('⚔️ 1vs1 بدت!')}
+ else if(mode=='4v4'){
+   for(let i=0;i<3;i++) allies.push({x:700,y:900+i*80,hp:150,speed:2.2,lastShot:0,alive:true});
+   for(let i=0;i<4;i++) enemies.push({x:1300,y:850+i*100,hp:150,speed:2.2,lastShot:0,alive:true});
+   showMsg('👥 4vs4! معاك صحابك!');
+ }else{
+   for(let i=0;i<10;i++) enemies.push({x:Math.random()*MAP_W,y:Math.random()*MAP_H,hp:100,speed:1.8,lastShot:0,alive:true});
+   showMsg('🌍 باتل رويال!');
+ }
+ // رسايل سريعة
+ setTimeout(()=>{addChat('النظام','💡 دوس 💬 عشان ترسل رسالة - دوس 🎤 عشان تتكلم صوت!')},1000);
+ loop();
+}
+function doDash(){}
+function placeGloo(){if(player.gloo<=0)return;gloos.push({x:player.x+Math.cos(player.angle)*65,y:player.y+Math.sin(player.angle)*65,hp:180});player.gloo--;document.getElementById('glooCount').innerText=player.gloo}
+function shoot(){
+ if(!playing)return;let now=Date.now();let wp=weapons[curWpnIdx];if(now-lastShot<wp.rate)return;lastShot=now;
+ let a=player.angle;let near=null,nd=9999;enemies.forEach(e=>{if(e.alive){let d=Math.hypot(e.x-player.x,e.y-player.y);if(d<nd&&d<wp.range){nd=d;near=e}}});
+ if(near)a=Math.atan2(near.y-player.y,near.x-player.x);
+ bullets.push({x:player.x+Math.cos(a)*30,y:player.y+Math.sin(a)*30,a:a,life:wp.range/10,dmg:wp.dmg,from:'player',wpn:wp});
+ broadcast({type:'shoot',x:player.x,y:player.y,a:a});
+}
+function loop(){
+ if(!playing)return;
+ cam.x=player.x-cv.width/2;cam.y=player.y-cv.height/2;cam.x=Math.max(0,Math.min(MAP_W-cv.width,cam.x));cam.y=Math.max(0,Math.min(MAP_H-cv.height,cam.y));
+ ctx.fillStyle='#2e7d32';ctx.fillRect(0,0,cv.width,cv.height);ctx.save();ctx.translate(-cam.x,-cam.y);
+ for(let i=0;i<MAP_W;i+=120)for(let j=0;j<MAP_H;j+=120){if((i+j)%240==0){ctx.fillStyle='#37903a';ctx.fillRect(i,j,120,120)}}
+ ctx.fillStyle='#7a6a55';ctx.fillRect(0,950,MAP_W,100);ctx.fillRect(950,0,100,MAP_H);
+ gloos.forEach(g=>{ctx.fillStyle='#aed6f1';ctx.fillRect(g.x-45,g.y-15,90,30)});
+ let dx=joy.x,dy=joy.y;if(keys['w'])dy=-1;if(keys['s'])dy=1;if(keys['a'])dx=-1;if(keys['d'])dx=1;
+ if(dx||dy){let len=Math.hypot(dx,dy);player.x+=dx/len*player.speed;player.y+=dy/len*player.speed;player.angle=Math.atan2(dy,dx)}
+ player.x=Math.max(20,Math.min(MAP_W-20,player.x));player.y=Math.max(20,Math.min(MAP_H-20,player.y));
+ // ابعت مكانك لصحابك كل شوية
+ if(Math.random()<0.1) broadcast({type:'pos',name:myName,x:player.x,y:player.y,hp:player.hp,angle:player.angle});
+ bullets=bullets.filter(b=>b.life>0);
+ bullets.forEach(b=>{b.x+=Math.cos(b.a)*11;b.y+=Math.sin(b.a)*11;b.life--;ctx.fillStyle=b.from=='player'?'#ffe600':'#ff5252';ctx.beginPath();ctx.arc(b.x,b.y,5,0,Math.PI*2);ctx.fill();
+   if(b.from=='player') enemies.forEach(e=>{if(e.alive&&Math.hypot(e.x-b.x,e.y-b.y)<24){let isHead=Math.random()<0.45;let finalDmg=isHead?Math.ceil(b.dmg*(b.wpn?b.wpn.head:3)):b.dmg;e.hp-=finalDmg;b.life=0;if(isHead)showHeadshot(finalDmg);if(e.hp<=0){e.alive=false;kills++;showMsg('🔥 قتلت واحد!')}}});
+   else if(Math.hypot(player.x-b.x,player.y-b.y)<22){player.hp-=6;b.life=0}
+ });
+ enemies.forEach(e=>{
+   if(!e.alive)return;let dx2=player.x-e.x,dy2=player.y-e.y,dist=Math.hypot(dx2,dy2);
+   if(dist>200){e.x+=dx2/dist*e.speed;e.y+=dy2/dist*e.speed}
+   else if(Date.now()-e.lastShot>1000){e.lastShot=Date.now();bullets.push({x:e.x,y:e.y,a:Math.atan2(dy2,dx2),life:40,dmg:8,from:'enemy'})}
+   ctx.fillStyle='#c0392b';ctx.beginPath();ctx.arc(e.x,e.y,17,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='#ffcccb';ctx.beginPath();ctx.arc(e.x,e.y-10,9,0,Math.PI*2);ctx.fill();
+   ctx.font='16px Arial';ctx.fillText('🎯',e.x-8,e.y-18);
+ });
+ allies.forEach(a=>{
+   if(!a.alive)return;let nearE=null,nd=9999;enemies.forEach(e=>{if(e.alive){let d=Math.hypot(e.x-a.x,e.y-a.y);if(d<nd){nd=d;nearE=e}}});
+   if(nearE&&nd>180){a.x+=(nearE.x-a.x)/nd*a.speed;a.y+=(nearE.y-a.y)/nd*a.speed}
+   else if(nearE&&Date.now()-a.lastShot>800){a.lastShot=Date.now();bullets.push({x:a.x,y:a.y,a:Math.atan2(nearE.y-a.y,nearE.x-a.x),life:40,dmg:12,from:'ally',wpn:weapons[0]})}
+   ctx.fillStyle='#2ecc71';ctx.beginPath();ctx.arc(a.x,a.y,17,0,Math.PI*2);ctx.fill();ctx.font='18px Arial';ctx.fillText('😎',a.x-9,a.y+6);
+ });
+ // صحابك الحقيقيين أونلاين - بيظهرو في الخريطة
+ Object.entries(remotePlayers).forEach(([name,p])=>{
+   ctx.fillStyle='#00e5ff';ctx.beginPath();ctx.arc(p.x,p.y,19,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='white';ctx.font='bold 11px Arial';ctx.fillText(name,p.x-20,p.y-28);
+   ctx.font='22px Arial';ctx.fillText('🫡',p.x-11,p.y+8);
+ });
+ ctx.save();ctx.translate(player.x,player.y);ctx.rotate(player.angle);
+ ctx.fillStyle='#ffe600';ctx.beginPath();ctx.arc(0,0,19,0,Math.PI*2);ctx.fill();
+ ctx.font='24px Arial';ctx.fillText('🫡',-12,9);
+ ctx.fillStyle=weapons[curWpnIdx].color;ctx.fillRect(12,-3,30,6);
+ ctx.restore();ctx.restore();
+ document.getElementById('hpText').innerText=Math.ceil(player.hp);
+ document.getElementById('hpFill').style.width=player.hp+'%';
+ document.getElementById('kills').innerText=kills;
+ if(player.hp<=0){playing=false;alert('💀 مت! قتلت '+kills);location.reload()}
+ if(enemies.filter(e=>e.alive).length==0){playing=false;alert('🏆 BOOYAH! فزت!');location.reload()}
+ requestAnimationFrame(loop);
+}
+let joyEl=document.getElementById('joy'),knob=document.getElementById('knob');
+function moveJoy(e){let t=e.touches?e.touches[0]:e;let r=joyEl.getBoundingClientRect();let x=t.clientX-(r.left+55),y=t.clientY-(r.top+55);let l=Math.hypot(x,y);if(l>35){x=x/l*35;y=y/l*35}knob.style.left=(35+x)+'px';knob.style.top=(35+y)+'px';joy.x=x/35;joy.y=y/35;}
+joyEl.addEventListener('touchmove',moveJoy);joyEl.addEventListener('touchstart',moveJoy);
+joyEl.addEventListener('touchend',()=>{joy={x:0,y:0};knob.style.left='35px';knob.style.top='35px'});
+addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+</script>
+
+<!-- رسايل سريعة -->
+<div style="position:fixed;bottom:140px;left:10px;display:flex;flex-direction:column;gap:5px;z-index:20">
+<button onclick="quickChat('🔥 اهجموا!')" style="padding:6px 10px;border-radius:10px;border:none;background:#000a;color:white">🔥 اهجموا!</button>
+<button onclick="quickChat('🧊 داير تلج!')" style="padding:6px 10px;border-radius:10px;border:none;background:#000a;color:white">🧊 داير تلج!</button>
+<button onclick="quickChat('⚠️ في عدو هنا!')" style="padding:6px 10px;border-radius:10px;border:none;background:#000a;color:white">⚠️ عدو هنا!</button>
+<button onclick="quickChat('💊 داير دم!')" style="padding:6px 10px;border-radius:10px;border:none;background:#000a;color:white">💊 داير دم!</button>
+</div>
+</body>
+</html></pre>
+        </body>
+    </html>
